@@ -110,6 +110,19 @@ $ nix develop
 $ cargo build # cargo install if you so choose
 ```
 
+### Shell Completions
+
+The Nix package installs completions for Bash, Zsh, Fish and Nushell. To set
+completions up by hand, source the script rom prints.
+
+| Shell  | Setup                                                  |
+| ------ | ------------------------------------------------------ |
+| bash   | `source <(COMPLETE=bash rom)`                          |
+| zsh    | `COMPLETE=zsh rom > ~/.zfunc/_rom`, with it in `fpath` |
+| fish   | `COMPLETE=fish rom \| source`                          |
+| nu     | `COMPLETE=nu rom \| save rom.nu`, then `source` it     |
+| elvish | `eval (env COMPLETE=elvish rom \| slurp)`              |
+
 ## Usage
 
 Put `rom` in place of the Nix command you would have run anyway:
@@ -247,10 +260,10 @@ _rum_. I like rum. However you may choose to name it "rusty output monitor" or
 
 ## Attributions
 
-[nixos-output-monitor]: https://github.com/maralorn/nix-output-monitor
+[nix-output-monitor]: https://github.com/maralorn/nix-output-monitor
 [nous]: https://git.atagen.co/atagen/nous
 
-rom initially started as a replacement for [nixos-output-monitor] (hereby
+rom initially started as a replacement for [nix-output-monitor] (hereby
 further referred to as _nom_), and while it has expanded from there, we thank
 maralorn and the other nom contributors dearly for their great work. Comparing
 ourselves to and trying to match nom's quality has been a major part of initial
